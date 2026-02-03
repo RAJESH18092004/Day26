@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //TASK 1
+        class BankAccount{
+            #balance;
+            totamt=50000;
+            constructor(accountNumber,initialBalance){
+                this.accountNumber=accountNumber;
+                this.#balance=initialBalance;
+            }
+        deposit(amount){
+            if(amount>0){
+                this.#balance+=amount;
+                console.log(`Deposit: ${amount}`);
+            }
+            else{
+                console.log("Invalid deposit amt");
+            }
+        }
+        withdraw(amount){
+            if(amount>0 && amount<=this.#balance){
+                this.#balance-=amount;
+                console.log(`withdraw: ${amount}`);
+            }
+            else{
+                console.log("Invalid withdraw amount");
+            }
+        }
+        getBalance(){
+            return this.#balance;
+        }
+        }
+        let myAmnt=new BankAccount("1234Ab",1000);
+        myAmnt.deposit(500);
+        myAmnt.withdraw(200);
+        console.log(`current balance:${myAmnt.getBalance()}`);
+        myAmnt.withdraw(2000);
+
+        //TASK 2
+        class User {
+             #password;
+                constructor(username, password) {
+                         this.username = username;
+                         this.#password = password;
+                     }
+
+                changePassword(oldPwd, newPwd) {
+                    if (oldPwd !== this.#password) {
+                         console.log("Old password is incorrect");
+                            return;
+                     }
+                      this.#password = newPwd;
+                console.log("Password changed successfully");
+                }
+            }
+        const user1 = new User("vkram", "12345");
+        user1.changePassword("12345", "newPass123"); 
+        user1.changePassword("wrongPass", "abc");    
+
+        // TASK 3
+                class Car {
+                    constructor(brand, speed = 0) {
+                         this._brand = brand;
+                         this.speed = speed;
+                  }
+        get brand() {
+            return this._brand;
+        }
+        set brand(value) {
+            console.log("Brand  cannot be changed");
+        }
+        }
+        const car1 = new Car("Tesla", 60);
+        console.log(car1.brand); 
+        car1.speed = 100;        
+        car1.brand = "BMW";      
+
+        // TASK 4
+        function sum(...args){
+            let total=0;
+            for(let num of args){
+                total+=num;
+            }
+            console.log(`Sum:${total}`);
+        }
+        sum(1,2);
+
+        //TASK 5
+        function great(name="Guest",msg="Welcome"){
+            console.log(`${msg} ${name}`);
+        }
+        great("Dhoni","Hello");
+        great("Rohit");
+        great();
+
+        //TASK 6
+        class Shape {
+             area(a, b) {
+                 if (a && !b) {
+                     return a * a;
+                }
+                if (a && b) {
+                return a * b;
+                }
+                return "Invalid arguments";
+            }
+}
+const shape = new Shape();
+console.log(shape.area(5));     
+console.log(shape.area(5, 10)); 
+
+    // TASK 7
+    class Animal {
+         speak() {
+    console.log("The animal makes a sound");
+  }
+}
+
+        class Dog extends Animal {
+             speak() {
+    console.log("Dog barks");
+  }
+}
+
+        class Cat extends Animal {
+         speak() {
+    console.log("Cat meows");
+  }
+}
+        const dog = new Dog();
+        const cat = new Cat();
+        dog.speak(); 
+        cat.speak();
+
+            // TASK 9
+                class Notification {
+             send() {
+        console.log("Send notification");
+    }
+    }
+
+    class EmailNotification extends Notification {
+    send() {
+        console.log("Email sent: Welcome ");
+    }
+    }
+
+    class SMSNotification extends Notification {
+    send() {
+        console.log("SMS sent: OTP  123456");
+    }
+    }
+    const email = new EmailNotification();
+    const sms = new SMSNotification();
+    email.send(); 
+    sms.send();   
+
+
+    </script>
+</body>
+</html>
